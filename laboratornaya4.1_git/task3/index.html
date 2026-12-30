@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Журнал изменений — Changelog</title>
+
+  <!-- Способ 1: ВНЕШНИЙ CSS (основной) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Способ 2: ВНЕШНИЙ CSS (переопределения, подключается ПОСЛЕ основного) -->
+  <link rel="stylesheet" href="overrides.css">
+
+  <!-- Способ 3: ВНУТРЕННИЙ CSS (только для этой страницы) -->
+  <style>
+    /* Локальная сетка журнала — специфична для страницы changelog */
+    .changelog-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .changelog-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Внутренний стиль для подсветки конкретного релиза */
+    #release-2-4-0 {
+      background-color: rgba(39, 174, 96, 0.08); /* rgba */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Блок 1: Шапка панели (селектор идентификатора) -->
+  <header id="app-header">
+    <h1>Журнал изменений</h1>
+    <p>Changelog · аналитическая панель релизов</p>
+    <nav>
+      <a href="#releases">Релизы</a>
+      <a href="#filters">Фильтры</a>
+      <a href="#stats">Статистика</a>
+      <a href="#legend">Легенда</a>
+    </nav>
+  </header>
+
+  <!-- Блок 2: Фильтры (комбинированный селектор [type="text"]) -->
+  <section id="filters" class="card override">
+    <h2>Фильтры</h2>
+    <div class="filters">
+      <input type="text" placeholder="Поиск по версии или описанию">
+      <select data-filter="type">
+        <option value="all">Все типы</option>
+        <option value="feature">Feature</option>
+        <option value="fix">Fix</option>
+        <option value="breaking">Breaking</option>
+      </select>
+      <input type="date">
+    </div>
+    <p class="important-note">
+      Фильтры применяются к списку релизов ниже.
+    </p>
+  </section>
+
+  <!-- Блок 3: Основная сетка: журнал + статистика -->
+  <div class="changelog-layout">
+
+    <!-- 3.1 Журнал релизов (вложенный список ul > li) -->
+    <section id="releases" class="card">
+      <h2>Релизы</h2>
+      <ul class="changelog">
+
+        <!-- Релиз 2.4.0 — помечен id для внутреннего стиля -->
+        <li id="release-2-4-0">
+          <h3>
+            <span class="version">2.4.0</span>
+            <span class="tag feature">Feature</span>
+            <span class="date">15.12.2026</span>
+          </h3>
+          <div class="change-description">
+            <p>Добавлена поддержка экспорта отчётов в формате CSV и PDF.</p>
+            <p>Улучшена производительность панели фильтров на 30%.</p>
+          </div>
+        </li>
+
+        <!-- Релиз 2.3.1 -->
+        <li>
+          <h3>
+            <span class="version">2.3.1</span>
+            <span class="tag fix">Fix</span>
+            <span class="date">10.12.2026</span>
+          </h3>
+          <div class="change-description">
+            <p>Исправлена ошибка авторизации при истёкшем токене.</p>
+            <p>Устранён баг отображения дат в часовом поясе UTC+3.</p>
+          </div>
+        </li>
+
+        <!-- Релиз 2.3.0 -->
+        <li>
+          <h3>
+            <span class="version">2.3.0</span>
+            <span class="tag breaking">Breaking</span>
+            <span class="date">01.12.2026</span>
+          </h3>
+          <div class="change-description">
+            <p>Изменён формат API-ответа для эндпоинта /api/releases.</p>
+            <p>Удалены устаревшие поля legacy_id и old_status.</p>
+          </div>
+        </li>
+
+        <!-- Релиз 2.2.0 -->
+        <li>
+          <h3>
+            <span class="version">2.2.0</span>
+            <span class="tag feature">Feature</span>
+            <span class="date">20.11.2026</span>
+          </h3>
+          <div class="change-description">
+            <p>Добавлена тёмная тема интерфейса.</p>
+            <p>Реализована настройка уведомлений по email.</p>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- 3.2 Боковая панель статистики -->
+    <aside id="stats" class="card">
+      <h2>Статистика</h2>
+      <div class="stat-row">
+        <span class="label">Всего релизов</span>
+        <span class="value">4</span>
+      </div>
+      <div class="stat-row">
+        <span class="label">Feature</span>
+        <span class="value">2</span>
+      </div>
+      <div class="stat-row">
+        <span class="label">Fix</span>
+        <span class="value">1</span>
+      </div>
+      <div class="stat-row">
+        <span class="label">Breaking</span>
+        <span class="value">1</span>
+      </div>
+
+      <table class="table-stats">
+        <thead>
+          <tr>
+            <th>Версия</th>
+            <th>Тип</th>
+            <th>Дата</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2.4.0</td>
+            <td>Feature</td>
+            <td>15.12.2026</td>
+          </tr>
+          <tr>
+            <td>2.3.1</td>
+            <td>Fix</td>
+            <td>10.12.2026</td>
+          </tr>
+          <tr>
+            <td>2.3.0</td>
+            <td>Breaking</td>
+            <td>01.12.2026</td>
+          </tr>
+          <tr>
+            <td>2.2.0</td>
+            <td>Feature</td>
+            <td>20.11.2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </aside>
+  </div>
+
+  <!-- Блок 4: Легенда (встроенный CSS — точечно) -->
+  <section id="legend" class="card">
+    <h2>Легенда типов изменений</h2>
+    <p class="tag feature">Feature</p>
+    <p class="tag fix">Fix</p>
+    <p class="tag breaking">Breaking</p>
+
+    <!-- Способ 4: ВСТРОЕННЫЙ (inline) CSS — точечно на одном элементе -->
+    <p style="color: rgb(192, 57, 43); font-size: 14px; font-style: italic; letter-spacing: 0.5px;">
+      Внимание: релизы с типом Breaking требуют миграции данных.
+    </p>
+  </section>
+
+  <!-- Блок 5: Подвал -->
+  <footer>
+    <p>Changelog · аналитическая панель · 2026</p>
+  </footer>
+
+</body>
+</html>

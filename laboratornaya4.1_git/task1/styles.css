@@ -1,0 +1,106 @@
+/* Универсальный селектор: сброс отступов у всех элементов */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Селектор тега: стили для body */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;   /* свойство font-family */
+  font-size: 16px;                              /* свойство font-size */
+  color: #2c3e50;                               /* цвет HEX */
+  background-color: rgb(244, 246, 250);         /* цвет RGB */
+  text-align: left;                             /* свойство text-align */
+  padding: 24px;
+}
+
+/* Селектор тега: заголовки */
+h1 {
+  font-size: 28px;
+  color: #1a5276;                               /* HEX */
+  text-align: center;
+  text-decoration: underline;                   /* свойство text-decoration */
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 20px;
+  color: navy;                                  /* именованный цвет */
+  margin-bottom: 12px;
+}
+
+/* Селектор класса: карточка блока */
+.card {
+  background-color: white;                      /* именованный цвет */
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Селектор идентификатора: шапка дашборда */
+#dashboard-header {
+  background-color: #1a5276;                    /* HEX */
+  color: white;                                 /* именованный */
+  padding: 24px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#dashboard-header p {
+  font-size: 15px;
+  color: rgb(220, 230, 240);                    /* RGB */
+}
+
+/* Групповой селектор: общий стиль для таблиц и списков */
+table, ul, ol {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+/* Таблица предметов */
+.table-subjects th {
+  background-color: rgb(52, 152, 219);          /* RGB */
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+.table-subjects td {
+  padding: 10px;
+  border-bottom: 1px solid #dfe6ec;             /* HEX */
+}
+
+/* Класс для строки с отличной оценкой */
+.excellent {
+  color: green;                                 /* именованный цвет */
+  text-decoration: underline;
+}
+
+/* Класс для строки с плохой оценкой */
+.poor {
+  color: red;                                   /* именованный цвет */
+}
+
+/* Блок со средним баллом */
+#average-score {
+  text-align: center;
+  font-size: 22px;
+  color: #e67e22;                               /* HEX */
+}
+
+#average-score .value {
+  font-size: 40px;
+  color: rgb(230, 126, 34);                     /* RGB */
+}
+
+/* Подвал */
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: gray;                                  /* именованный цвет */
+  text-decoration: overline;
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Дашборд успеваемости</title>
+
+  <!-- Способ 1 - внешний CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Способо 2 - внутренний CSS -->
+  <style>
+    /* Групповой селектор внутри внутреннего стиля */
+    .hint, .badge {
+      font-family: "Consolas", monospace;
+      font-size: 13px;
+      color: #7f8c8d;
+    }
+    .badge {
+      background-color: #eaf2f8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Блок 1: Шапка (селектор идентификатора) -->
+  <header id="dashboard-header">
+    <h1>Дашборд успеваемости</h1>
+    <p>Студент: Марьевская Диана Дмитриевна · Группа: ПИЖ-б-о-26-1 · Семестр: 1</p>
+  </header>
+
+  <!-- Блок 2: Сводка (средний балл) -->
+  <section id="average-score" class="card">
+    <h2>Средний балл</h2>
+    <p class="value">4.91</p>
+    <p class="hint">Рассчитано по 12 предметам</p>
+  </section>
+
+  <!-- БЛОК 3: Таблица предметов и оценок -->
+  <section class="card">
+    <h2>Предметы и оценки</h2>
+    <table class="table-subjects">
+      <thead>
+        <tr>
+          <th>Предмет</th>
+          <th>Оценка</th>
+          <th>Преподаватель</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="excellent">
+          <td>Английский язык</td>
+          <td>5</td>
+          <td>Федюк Д.О.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Введение в Devops разработку</td>
+          <td>5</td>
+          <td>Бобылев Д.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Ознакомительная практика</td>
+          <td>5</td>
+          <td>Свистунов И.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Проектная деятельность</td>
+          <td>5</td>
+          <td>Пирогов П.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Алгебра</td>
+          <td>5</td>
+          <td>Даржания А.Д.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Физическая культура и спорт</td>
+          <td>5</td>
+          <td>Гладких К.И.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Междисциплинарный проектный практикум-1</td>
+          <td>5</td>
+          <td>Самойлов Ф.</td>
+        </tr>
+        <tr class="excellent">
+          <td>История России</td>
+          <td>5</td>
+          <td>Любушкина Е.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Введение в программирование и алгоритмы</td>
+          <td>5</td>
+          <td>Новикова Е.Н.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Введение в frontend разработку</td>
+          <td>5</td>
+          <td>Новикова Е.Н.</td>
+        </tr>
+        <tr class="excellent">
+          <td>Информационные системы и технологии</td>
+          <td>5</td>
+          <td>Новикова Е.Н.</td>
+        </tr>
+        <tr class="poor">
+          <td>Математический анализ</td>
+          <td>4</td>
+          <td>Тимофеевв Е.Ф.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Блок 4: Список предметов (групповой селектор ul/ol) -->
+  <section class="card">
+    <h2>Список дисциплин</h2>
+    <ul>
+      <li>Математический анализ</li>
+      <li>Введение в программирование и алгоритмы</li>
+      <li>Введение в frontend разработку</li>
+      <li>Информационные системы и технологии</li>
+      <li>Физическая культура и спорт</li>
+      <li>Английский язык</li>
+      <li>Ознакомительная практика</li>
+      <li>Междисциплинарный проектный практикум</li>
+      <li>Проектная деятельность</li>
+      <li>Алгебра</li>
+      <li>Введение в Devops разработку</li>
+      <li>История России</li>
+    </ul>
+  </section>
+
+  <!-- Блок 5: Легенда оценок (встроенный CSS — Способ 3) -->
+  <section class="card">
+    <h2>Легенда оценок</h2>
+    <!-- Встроенный (inline) CSS — точечно на одном элементе -->
+    <p style="color: green; font-size: 14px; text-decoration: underline;">
+      Отлично — оценка 5
+    </p>
+    <p style="color: rgb(52, 152, 219); font-size: 14px;">
+      Хорошо — оценка 4
+    </p>
+    <p style="color: red; font-size: 14px;">
+      Удовлетворительно — оценка 3
+    </p>
+    <p>
+      <span class="badge">Обновлено: 30.12.2026</span>
+    </p>
+  </section>
+
+  <!-- Блок 6: Подвал -->
+  <footer>
+    <p>Дашборд успеваемости</p>
+  </footer>
+
+</body>
+</html>

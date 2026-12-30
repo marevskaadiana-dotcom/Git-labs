@@ -1,0 +1,208 @@
+/* Студенческий форум — основные стили
+   Подключение: внешний файл (основной способ) */
+
+/* Универсальный селектор: сброс отступов */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Селектор тега: базовые стили страницы */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #2c3e50;                    /* HEX */
+  background-color: rgb(245, 247, 250); /* RGB */
+  padding: 20px;
+}
+
+/* Селектор тега: заголовки */
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #1a5276;                    /* HEX */
+  text-decoration: underline;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: navy;                       /* именованный */
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: rgb(41, 128, 185);          /* RGB */
+  margin-bottom: 6px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Селектор класса: карточка */
+.card {
+  background-color: white;           /* именованный */
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Селектор идентификатора: шапка форума */
+#forum-header {
+  background-color: #1a5276;         /* HEX */
+  color: white;                      /* именованный */
+  padding: 24px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#forum-header p {
+  font-size: 14px;
+  font-style: italic;
+  color: rgb(214, 234, 248);         /* RGB */
+  letter-spacing: 0.5px;
+}
+
+/* Селектор потомков: ссылки внутри навигации */
+#forum-header nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 10px;
+  font-weight: 600;
+}
+
+#forum-header nav a:hover {
+  text-decoration: underline;
+  color: #f9e79f;                    /* HEX */
+}
+
+/* Селектор потомков: абзацы внутри постов */
+.post p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #34495e;                    /* HEX */
+  text-align: justify;
+}
+
+/* Селектор потомков: span внутри .post-meta- */
+.post-meta span {
+  font-size: 13px;
+  color: gray;                       /* именованный */
+  font-style: italic;
+}
+
+/* Дочерний селектор: только прямые li списка тем */
+.topics > li {
+  list-style: none;
+  padding: 10px 0;
+  border-bottom: 1px solid #dfe6ec;  /* HEX */
+}
+
+/* Дочерний селектор: прямые абзацы внутри .post */
+.post > p {
+  margin-bottom: 10px;
+}
+
+/* Дочерний селектор: прямые div внутри .members */
+.members > .member {
+  padding: 12px;
+  border-radius: 8px;
+  background-color: rgb(234, 242, 248); /* RGB */
+  margin-bottom: 10px;
+}
+
+/* Групповой селектор: таблицы, списки, цитаты */
+table, ul, ol, blockquote {
+  width: 100%;
+  font-size: 15px;
+}
+
+/* Селектор класса: автор сообщения */
+.author {
+  font-weight: 700;
+  color: #1a5276;                    /* HEX */
+}
+
+/* Селектор класса: статус участника */
+.status {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.status.online {
+  color: green;                      /* именованный */
+}
+
+.status.offline {
+  color: red;                        /* именованный */
+}
+
+/* Селектор класса: бейдж */
+.badge {
+  display: inline-block;
+  background-color: rgb(230, 126, 34); /* RGB */
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Селектор класса: прикреплённая тема */
+.pinned {
+  color: #e67e22;                    /* HEX */
+  text-decoration: underline;
+}
+
+/* Селектор класса: строка статистики */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dotted #bdc3c7; /* HEX */
+}
+
+.stat-row .label {
+  font-style: italic;
+  color: gray;                       /* именованный */
+}
+
+.stat-row .value {
+  font-weight: 700;
+  color: rgb(52, 152, 219);          /* RGB */
+}
+
+/* Псевдокласс: чётные/нечётные строки таблицы */
+.table-topics tbody tr:nth-child(even) {
+  background-color: rgb(248, 249, 250); /* RGB */
+}
+
+/* Подвал */
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: gray;                       /* именованный */
+  text-decoration: overline;
+  letter-spacing: 0.5px;
+  margin-top: 20px;
+}

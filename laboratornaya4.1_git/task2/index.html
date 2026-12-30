@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Студенческий форум</title>
+
+  <!-- Способ 1: внешний CSS (основной) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Способ 2: внутренний CSS (точечно, для этой страницы) -->
+  <style>
+    /* Групповой селектор во внутреннем стиле */
+    .hint, .note {
+      font-family: "Consolas", monospace;
+      font-size: 13px;
+      color: #7f8c8d;                  /* HEX */
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+
+    .note {
+      background-color: rgb(253, 237, 236); /* RGB */
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Блок 1: Шапка форума (селектор идентификатора) -->
+  <header id="forum-header">
+    <h1>Студенческий форум</h1>
+    <p>Общение, вопросы, обмен опытом между студентами</p>
+    <nav>
+      <a href="#topics">Темы</a>
+      <a href="#messages">Сообщения</a>
+      <a href="#members">Участники</a>
+      <a href="#stats">Статистика</a>
+    </nav>
+  </header>
+
+  <!-- Блок 2: Темы форума -->
+  <section id="topics" class="card">
+    <h2>Темы форума</h2>
+    <ul class="topics">
+      <li>
+        <h3 class="pinned">Как подготовиться к сессии за неделю?</h3>
+        <span class="badge">Закреплено</span>
+        <span class="hint">· автор: Иванов И. · 15 ответов</span>
+      </li>
+      <li>
+        <h3>Выбор темы диплома: советы</h3>
+        <span class="hint">· автор: Петрова А. · 8 ответов</span>
+      </li>
+      <li>
+        <h3>Где взять шпаргалки по матанализу?</h3>
+        <span class="hint">· автор: Сидоров В. · 3 ответа</span>
+      </li>
+      <li>
+        <h3>Организация учебного расписания</h3>
+        <span class="hint">· автор: Кузнецова Е. · 12 ответов</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Блок 3: Сообщения (вложенная структура) -->
+  <section id="messages" class="card">
+    <h2>Последние сообщения</h2>
+
+    <article class="post">
+      <h3>Ответ на тему «Как подготовиться к сессии?»</h3>
+      <p>Я обычно составляю план на каждый день и разбиваю материал по темам.</p>
+      <p>Главное — не оставлять всё на последнюю ночь.</p>
+      <div class="post-meta">
+        <span class="author">Иванов И.</span>
+        <span>· 15.12.2026 · 14:32</span>
+      </div>
+    </article>
+
+    <article class="post">
+      <h3>Ответ на тему «Выбор темы диплома»</h3>
+      <p>Советую выбирать тему, по которой уже есть наработки или интерес.</p>
+      <blockquote>
+        «Хорошая тема — половина успеха защиты».
+      </blockquote>
+      <div class="post-meta">
+        <span class="author">Петрова А.</span>
+        <span>· 15.12.2026 · 16:10</span>
+      </div>
+    </article>
+
+    <article class="post">
+      <h3>Ответ на тему «Шпаргалки по матанализу»</h3>
+      <p>Могу поделиться конспектом — пишите в личку.</p>
+      <div class="post-meta">
+        <span class="author">Сидоров В.</span>
+        <span>· 14.12.2026 · 20:05</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Блок 4: Активные участники -->
+  <section id="members" class="card">
+    <h2>Активные участники</h2>
+    <div class="members">
+      <div class="member">
+        <span class="author">Иванов Иван</span>
+        <span class="status online">online</span>
+        <p class="hint">Сообщений: 128 · Репутация: 340</p>
+      </div>
+      <div class="member">
+        <span class="author">Петрова Анна</span>
+        <span class="status offline">offline</span>
+        <p class="hint">Сообщений: 95 · Репутация: 210</p>
+      </div>
+      <div class="member">
+        <span class="author">Сидоров Виктор</span>
+        <span class="status online">online</span>
+        <p class="hint">Сообщений: 74 · Репутация: 180</p>
+      </div>
+      <div class="member">
+        <span class="author">Кузнецова Елена</span>
+        <span class="status offline">offline</span>
+        <p class="hint">Сообщений: 60 · Репутация: 145</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 5: Статистика (таблица) -->
+  <section id="stats" class="card">
+    <h2>Статистика форума</h2>
+    <table class="table-topics">
+      <thead>
+        <tr>
+          <th>Тема</th>
+          <th>Автор</th>
+          <th>Ответов</th>
+          <th>Просмотров</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Как подготовиться к сессии за неделю?</td>
+          <td>Иванов И.</td>
+          <td>15</td>
+          <td>420</td>
+        </tr>
+        <tr>
+          <td>Выбор темы диплома: советы</td>
+          <td>Петрова А.</td>
+          <td>8</td>
+          <td>210</td>
+        </tr>
+        <tr>
+          <td>Где взять шпаргалки по матанализу?</td>
+          <td>Сидоров В.</td>
+          <td>3</td>
+          <td>95</td>
+        </tr>
+        <tr>
+          <td>Организация учебного расписания</td>
+          <td>Кузнецова Е.</td>
+          <td>12</td>
+          <td>310</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="stat-row">
+      <span class="label">Всего тем</span>
+      <span class="value">4</span>
+    </div>
+    <div class="stat-row">
+      <span class="label">Всего сообщений</span>
+      <span class="value">38</span>
+    </div>
+    <div class="stat-row">
+      <span class="label">Активных участников</span>
+      <span class="value">4</span>
+    </div>
+  </section>
+
+  <!-- Блок 6: Примечание (встроенный CSS — точечно) -->
+  <section class="card">
+    <h2>Примечание</h2>
+    <!-- Способ 3: встроенный (inline) CSS — точечно на одном элементе -->
+    <p style="color: rgb(192, 57, 43); font-size: 14px; font-style: italic; letter-spacing: 0.5px;">
+      Правила форума: уважайте других участников и не публикуйте спам.
+    </p>
+    <p class="note">
+      Модерация работает ежедневно с 9:00 до 21:00.
+    </p>
+    <p class="hint">Обновлено: 15.12.2026</p>
+  </section>
+
+  <!-- Блок 7: Подвал ->
+  <footer>
+    <p>Студенческий форум · 2026 · Все права защищены</p>
+  </footer>
+
+</body>
+</html>
