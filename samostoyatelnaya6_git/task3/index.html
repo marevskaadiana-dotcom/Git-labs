@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Корпоративная LMS-платформа</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header id="lms-header">
+    <h1>Корпоративная LMS</h1>
+    <p>Учебные программы · аттестация · прогресс</p>
+    <nav>
+      <a href="#overview">Сводка</a>
+      <a href="#programs">Программы</a>
+      <a href="#about">О платформе</a>
+    </nav>
+  </header>
+
+  <section id="overview" class="card">
+    <div class="metric">
+      <p class="label">Всего программ</p>
+      <p class="value">4</p>
+    </div>
+    <div class="metric">
+      <p class="label">Завершено</p>
+      <p class="value">1</p>
+    </div>
+    <div class="metric">
+      <p class="label">Ожидают аттестации</p>
+      <p class="value">1</p>
+    </div>
+    <div class="metric">
+      <p class="label">Средний прогресс</p>
+      <p class="value">66%</p>
+    </div>
+  </section>
+
+  <section id="programs" class="card">
+    <h2>Учебные программы</h2>
+
+    <div class="programs-grid">
+
+      <article class="program-card completed" tabindex="0">
+        <span class="status completed">Completed</span>
+        <h3 class="title">Информационная безопасность</h3>
+        <p class="meta">Базовый курс · 6 модулей</p>
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <span>100%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar done" style="width: 100%;"></div>
+        </div>
+        <p class="percent">100%</p>
+        <button class="cert-btn" type="button">Сертификат</button>
+      </article>
+
+      <article class="program-card" tabindex="0">
+        <span class="status pending-cert">Pending certification</span>
+        <h3 class="title">Управление проектами</h3>
+        <p class="meta">Agile / Scrum · 8 модулей</p>
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <span>90%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar mid" style="width: 90%;"></div>
+        </div>
+        <p class="percent">90%</p>
+        <button class="cert-btn" type="button">Пройти аттестацию</button>
+      </article>
+
+      <article class="program-card" tabindex="0">
+        <span class="status in-progress">In progress</span>
+        <h3 class="title">Коммуникации в команде</h3>
+        <p class="meta">Soft skills · 5 модулей</p>
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <span>45%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar" style="width: 45%;"></div>
+        </div>
+        <p class="percent">45%</p>
+        <button class="cert-btn" type="button">Продолжить</button>
+      </article>
+
+      <article class="program-card" tabindex="0">
+        <span class="status in-progress">In progress</span>
+        <h3 class="title">Финансовая грамотность</h3>
+        <p class="meta">Для менеджеров · 7 модулей</p>
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <span>70%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar mid" style="width: 70%;"></div>
+        </div>
+        <p class="percent">70%</p>
+        <button class="cert-btn" type="button">Продолжить</button>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="about" class="card">
+    <h2>О платформе</h2>
+    <p>Корпоративная LMS позволяет назначать учебные программы, отслеживать прогресс завершения и проводить аттестацию сотрудников.</p>
+    <p>Карточки программ анимированы: завершённые программы подсвечиваются многошаговой анимацией, статус ожидания аттестации пульсирует, полосы прогресса заполняются через <code>transform: scaleX</code>.</p>
+  </section>
+
+  <footer>
+    <p>Корпоративная LMS-платформа · 2026</p>
+  </footer>
+
+</body>
+</html>

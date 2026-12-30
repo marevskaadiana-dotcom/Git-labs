@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Корпоративный портал обучения (LMS)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header id="lms-header">
+    <h1>Портал обучения</h1>
+    <p>Корпоративный LMS · декабрь 2026</p>
+    <nav>
+      <a href="#courses">Курсы</a>
+      <a href="#progress">Прогресс</a>
+      <a href="#about">О портале</a>
+    </nav>
+  </header>
+
+  <section id="courses" class="card">
+    <h2>Доступные курсы</h2>
+
+    <div class="courses-grid">
+
+      <article class="course-card" tabindex="0">
+        <span class="badge active">Active</span>
+        <h3 class="title">Основы информационной безопасности</h3>
+        <p class="meta">Модуль 1 · 6 уроков</p>
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <span>100%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar done" style="width: 100%;"></div>
+        </div>
+        <p class="percent">Завершён</p>
+      </article>
+
+      <article class="course-card" tabindex="0">
+        <span class="badge">In progress</span>
+        <h3 class="title">Управление проектами по Agile</h3>
+        <p class="meta">Модуль 2 · 8 уроков</p>
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <span>65%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar half" style="width: 65%;"></div>
+        </div>
+        <p class="percent">65%</p>
+      </article>
+
+      <article class="course-card" tabindex="0">
+        <span class="badge">New</span>
+        <h3 class="title">Коммуникации в команде</h3>
+        <p class="meta">Модуль 3 · 5 уроков</p>
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <span>20%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar start" style="width: 20%;"></div>
+        </div>
+        <p class="percent">20%</p>
+      </article>
+
+      <article class="course-card" tabindex="0">
+        <span class="badge">Recommended</span>
+        <h3 class="title">Финансовая грамотность для менеджеров</h3>
+        <p class="meta">Модуль 4 · 7 уроков</p>
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <span>80%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar half" style="width: 80%;"></div>
+        </div>
+        <p class="percent">80%</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="progress" class="card">
+    <h2>Сводка прогресса</h2>
+    <p>Карточки курсов появляются с анимацией, полосы прогресса заполняются через <code>transform: scaleX</code>.</p>
+    <p>При наведении карточка приподнимается и слегка поворачивается, при фокусе с клавиатуры — наклоняется и получает оранжевую обводку.</p>
+  </section>
+
+  <section id="about" class="card">
+    <h2>О портале</h2>
+    <p>Корпоративный LMS помогает сотрудникам проходить обязательные и дополнительные курсы, отслеживать прогресс и получать сертификаты.</p>
+  </section>
+
+  <footer>
+    <p>Корпоративный портал обучения · 2026</p>
+  </footer>
+
+</body>
+</html>

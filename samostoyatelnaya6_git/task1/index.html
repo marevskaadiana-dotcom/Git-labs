@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Дашборд выполнения плана продаж</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header id="dashboard-header">
+    <h1>Дашборд выполнения плана продаж</h1>
+    <p>Отдел продаж · декабрь 2026</p>
+  </header>
+
+  <section id="summary" class="card">
+    <h2>Общий план</h2>
+    <p class="plan-value">78%</p>
+    <p>Выполнение по отделу</p>
+  </section>
+
+  <section class="card">
+    <h2>Менеджеры</h2>
+    <div class="managers">
+
+      <article class="manager-card">
+        <div class="avatar">И</div>
+        <p class="name">Иванов Иван</p>
+        <p class="percent">105%</p>
+        <div class="progress">
+          <div class="progress-bar high" style="width: 105%;"></div>
+        </div>
+        <p class="caption">План перевыполнен</p>
+      </article>
+
+      <article class="manager-card">
+        <div class="avatar">П</div>
+        <p class="name">Петрова Анна</p>
+        <p class="percent">82%</p>
+        <div class="progress">
+          <div class="progress-bar mid" style="width: 82%;"></div>
+        </div>
+        <p class="caption">В процессе выполнения</p>
+      </article>
+
+      <article class="manager-card">
+        <div class="avatar">С</div>
+        <p class="name">Сидоров Виктор</p>
+        <p class="percent">45%</p>
+        <div class="progress">
+          <div class="progress-bar low" style="width: 45%;"></div>
+        </div>
+        <p class="caption">Требуется поддержка</p>
+      </article>
+
+      <article class="manager-card">
+        <div class="avatar">К</div>
+        <p class="name">Кузнецова Елена</p>
+        <p class="percent">90%</p>
+        <div class="progress">
+          <div class="progress-bar high" style="width: 90%;"></div>
+        </div>
+        <p class="caption">Близко к цели</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Как читать дашборд</h2>
+    <p>Наведите курсор на карточку менеджера — она приподнимется, показатель увеличится, аватар повернётся.</p>
+    <p>Общий показатель в шапке пульсирует благодаря анимации <code>@keyframes</code>.</p>
+  </section>
+
+  <footer>
+    <p>Дашборд продаж · сгенерировано автоматически</p>
+  </footer>
+
+</body>
+</html>

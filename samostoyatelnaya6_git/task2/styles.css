@@ -1,0 +1,288 @@
+/* Корпоративный портал обучения (LMS) — средний уровень */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #2c3e50;
+  background-color: rgb(245, 247, 250);
+  padding: 24px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #1a5276;
+  text-decoration: underline;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: navy;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: rgb(41, 128, 185);
+  margin-bottom: 6px;
+}
+
+p {
+  font-size: 15px;
+}
+
+#lms-header {
+  background-color: #1a5276;
+  color: white;
+  padding: 24px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#lms-header p {
+  font-size: 14px;
+  font-style: italic;
+  color: rgb(214, 234, 248);
+  letter-spacing: 0.5px;
+}
+
+#lms-header nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 10px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+#lms-header nav a:hover {
+  color: #f9e79f;
+  text-decoration: underline;
+}
+
+#lms-header nav a:focus-visible {
+  outline: 2px solid #f9e79f;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Анимация 1: бесконечная пульсация индикатора активного курса */
+@keyframes pulse-badge {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Анимация 2: однократное появление карточки с сохранением конечного состояния */
+@keyframes card-appear {
+  0% {
+    transform: translateY(20px) scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Анимация 3: однократное заполнение прогресс-бара */
+@keyframes progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+#courses .courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Карточка курса */
+.course-card {
+  position: relative;
+  background-color: white;
+  border-radius: 10px;
+  padding: 18px;
+  border: 2px solid #dfe6ec;
+  cursor: pointer;
+
+  /* Однократная анимация появления с animation-fill-mode */
+  animation-name: card-appear;
+  animation-duration: 0.6s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+
+  /* transition с функцией времени и задержкой */
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) 0.05s,
+    box-shadow 0.35s ease 0.05s,
+    border-color 0.25s linear 0s;
+}
+
+/* Разные эффекты при наведении и фокусе */
+.course-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+  border-color: rgb(52, 152, 219);
+}
+
+.course-card:focus-visible {
+  outline: 3px solid #e67e22;
+  outline-offset: 4px;
+  transform: skewX(-2deg);
+  box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.2);
+}
+
+.course-card .badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: rgba(52, 152, 219, 0.15);
+  color: rgb(41, 128, 185);
+  margin-bottom: 8px;
+}
+
+/* Бесконечная анимация для активного курса */
+.course-card .badge.active {
+  animation-name: pulse-badge;
+  animation-duration: 1.6s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.course-card .title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.course-card .meta {
+  font-size: 13px;
+  font-style: italic;
+  color: gray;
+  margin-bottom: 10px;
+}
+
+.course-card .progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #34495e;
+  margin-bottom: 4px;
+}
+
+.course-card .progress {
+  width: 100%;
+  height: 12px;
+  background-color: #dfe6ec;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Заполнение полосы прогресса через transform scaleX */
+.course-card .progress-bar {
+  height: 100%;
+  border-radius: 6px;
+  transform-origin: left center;
+  background-color: rgb(52, 152, 219);
+
+  animation-name: progress-fill;
+  animation-duration: 1s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+  transition: background-color 0.3s ease;
+}
+
+.course-card .progress-bar.done {
+  background-color: green;
+}
+
+.course-card .progress-bar.half {
+  background-color: rgb(230, 126, 34);
+}
+
+.course-card .progress-bar.start {
+  background-color: red;
+}
+
+.course-card:hover .progress-bar {
+  background-color: #1a5276;
+}
+
+.course-card .percent {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a5276;
+  margin-top: 8px;
+  transition:
+    color 0.3s ease 0.1s,
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s;
+}
+
+.course-card:hover .percent {
+  color: #e67e22;
+  transform: scale(1.1);
+}
+
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: gray;
+  text-decoration: overline;
+  letter-spacing: 0.5px;
+  margin-top: 20px;
+}
+
+/* Учёт prefers-reduced-motion: отключаем анимации и переходы */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
